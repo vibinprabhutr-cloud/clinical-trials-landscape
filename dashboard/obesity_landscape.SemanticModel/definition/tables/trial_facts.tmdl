@@ -1,0 +1,144 @@
+table trial_facts
+	lineageTag: 880ca200-46a1-4805-bb8e-0d07ef5f1f4d
+
+	measure Trials = COUNTROWS(trial_facts)
+		formatString: 0
+		lineageTag: 4499892c-d328-4273-9338-b86ad7d62eec
+
+	measure 'Active trials' = CALCULATE([Trials], trial_facts[is_active] = TRUE())
+		formatString: 0
+		lineageTag: 07094b1c-6350-4e5b-b3fb-d6f00d2495f3
+
+	measure 'Industry share' = DIVIDE(CALCULATE([Trials], trial_facts[sponsor_group] = "Industry"), [Trials])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3145a7be-96cc-40fd-9e3e-1f784a74d010
+
+	column nct_id
+		dataType: string
+		lineageTag: 5a63b724-b147-413c-becb-7494d416770b
+		summarizeBy: none
+		sourceColumn: nct_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 1bd3977b-721c-4745-931a-7ab5272ff20f
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: b56c9270-4220-4542-a1a7-93086d9aaf3a
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b722d476-77da-49b1-b114-23e6a7a0c8ce
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column sponsor_name
+		dataType: string
+		lineageTag: c275c1a7-5fed-4f98-b487-77027db542da
+		summarizeBy: none
+		sourceColumn: sponsor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sponsor_class
+		dataType: string
+		lineageTag: 4293565d-2697-45ff-a721-45803b8fb968
+		summarizeBy: none
+		sourceColumn: sponsor_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column sponsor_group
+		dataType: string
+		lineageTag: 8eb180b2-6d4a-43e1-88dc-a15a1773f777
+		summarizeBy: none
+		sourceColumn: sponsor_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column study_type
+		dataType: string
+		lineageTag: 5682f38d-fa9c-42c2-9cda-9252efa32f01
+		summarizeBy: none
+		sourceColumn: study_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column phase
+		dataType: string
+		lineageTag: d8ed246a-8e91-42c5-844e-53bce392f6a2
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column enrollment
+		dataType: int64
+		formatString: 0
+		lineageTag: 33a309bc-82d5-435c-a7cb-be27cce5edee
+		summarizeBy: sum
+		sourceColumn: enrollment
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_results
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: df9aa215-92f1-489e-8efa-29e571b82f57
+		summarizeBy: none
+		sourceColumn: has_results
+
+		annotation SummarizationSetBy = Automatic
+
+	column start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 450c4127-c8f9-4f9c-b882-44e617f5a1f8
+		summarizeBy: none
+		sourceColumn: start_date
+
+		variation Variation
+			isDefault
+			relationship: 16556f48-a198-40ad-984b-2115c3bb642d
+			defaultHierarchy: LocalDateTable_af568b53-d9d7-4039-9ae6-857ec9aa26e3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column start_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 78abbacc-ceee-440f-88ca-89e88ba303c8
+		summarizeBy: none
+		sourceColumn: start_year
+
+		annotation SummarizationSetBy = User
+
+	partition trial_facts = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "clinical_trials"),
+				    public_trial_facts = Source{[Schema="public",Item="trial_facts"]}[Data]
+				in
+				    public_trial_facts
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

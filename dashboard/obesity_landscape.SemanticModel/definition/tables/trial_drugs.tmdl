@@ -1,0 +1,36 @@
+table trial_drugs
+	lineageTag: 551befbe-c939-41e5-88b8-91aed48a0af9
+
+	measure 'Drug trials' = DISTINCTCOUNT(trial_drugs[nct_id])
+		formatString: 0
+		lineageTag: d7edf8b1-898c-438a-8eee-acf8bf8c11dd
+
+	column nct_id
+		dataType: string
+		lineageTag: 5742d307-968f-4228-aec5-78c1c6d93a45
+		summarizeBy: none
+		sourceColumn: nct_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug
+		dataType: string
+		lineageTag: f28bf5a1-4d1b-470e-af48-ed646fc9640a
+		summarizeBy: none
+		sourceColumn: drug
+
+		annotation SummarizationSetBy = Automatic
+
+	partition trial_drugs = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "clinical_trials"),
+				    public_trial_drugs = Source{[Schema="public",Item="trial_drugs"]}[Data]
+				in
+				    public_trial_drugs
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

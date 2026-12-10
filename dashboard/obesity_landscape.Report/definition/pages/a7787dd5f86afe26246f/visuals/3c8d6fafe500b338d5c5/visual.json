@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3c8d6fafe500b338d5c5",
+  "position": {
+    "x": 979.7631451113084,
+    "y": 55.574800247910346,
+    "z": 2000,
+    "height": 82.333037404311625,
+    "width": 168.78272667883883,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "trial_facts"
+                    }
+                  },
+                  "Property": "Active trials"
+                }
+              },
+              "queryRef": "trial_facts.Active trials",
+              "nativeQueryRef": "Active trials"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4a78f697758159ae4938",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "trial_facts"
+              }
+            },
+            "Property": "Active trials"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

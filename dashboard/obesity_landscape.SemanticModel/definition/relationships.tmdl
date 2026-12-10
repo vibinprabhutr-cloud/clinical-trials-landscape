@@ -1,0 +1,13 @@
+relationship 16556f48-a198-40ad-984b-2115c3bb642d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: trial_facts.start_date
+	toColumn: LocalDateTable_af568b53-d9d7-4039-9ae6-857ec9aa26e3.Date
+
+relationship AutoDetected_33262362-f063-4975-b062-b3acdd7046e7
+	fromColumn: trial_drugs.nct_id
+	toColumn: trial_facts.nct_id
+
+relationship AutoDetected_004fb65d-7640-4603-a698-975c1797c557
+	fromColumn: countries.nct_id
+	toColumn: trial_facts.nct_id
+

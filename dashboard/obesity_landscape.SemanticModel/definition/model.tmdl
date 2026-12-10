@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["trial_facts","trial_drugs","countries"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table trial_facts
+ref table DateTableTemplate_c1fc0b03-6a0f-4208-bdba-6f6631726750
+ref table LocalDateTable_af568b53-d9d7-4039-9ae6-857ec9aa26e3
+ref table trial_drugs
+ref table countries
+
+ref cultureInfo en-US
+

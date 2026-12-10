@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8fd44654fa4b045a56bd",
+  "position": {
+    "x": 1154.7208495954706,
+    "y": 55.574800247910346,
+    "z": 0,
+    "height": 81.97697690593462,
+    "width": 225.00063874182055,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "trial_facts"
+                    }
+                  },
+                  "Property": "Industry share"
+                }
+              },
+              "queryRef": "trial_facts.Industry share",
+              "nativeQueryRef": "Industry share"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "81eab4d5c4e026a7cfa4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "trial_facts"
+              }
+            },
+            "Property": "Industry share"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

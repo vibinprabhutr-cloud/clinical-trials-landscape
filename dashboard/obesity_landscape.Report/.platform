@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "obesity_landscape"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c6412b75-3121-46a0-b5d8-41a0222ef8cb"
+  }
+}

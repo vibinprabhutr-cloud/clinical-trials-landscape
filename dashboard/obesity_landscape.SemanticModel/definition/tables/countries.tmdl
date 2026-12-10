@@ -1,0 +1,36 @@
+table countries
+	lineageTag: 3182da61-6743-4bd3-bb14-f88c61aaa865
+
+	measure 'Country trials' = DISTINCTCOUNT(countries[nct_id])
+		formatString: 0
+		lineageTag: 9fd3d4fa-5acd-4963-b605-19dc5588ab95
+
+	column nct_id
+		dataType: string
+		lineageTag: 8c9b8944-533a-41bb-a07a-4ccc9dbad6db
+		summarizeBy: none
+		sourceColumn: nct_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: cdcc8faf-7eb3-4486-a373-52c928b83176
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition countries = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "clinical_trials"),
+				    public_countries = Source{[Schema="public",Item="countries"]}[Data]
+				in
+				    public_countries
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
