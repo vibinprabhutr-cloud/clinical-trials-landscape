@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "31bd446d4fb9f75ebee2",
   "position": {
-    "x": 1416.2830903748704,
-    "y": 17.441909979986089,
+    "x": 1322.0262664165105,
+    "y": 18.011257035647279,
     "z": 8000,
-    "height": 120.34917886190401,
-    "width": 308.72180664575376,
+    "height": 122.4765478424015,
+    "width": 482.70168855534712,
     "tabOrder": 8000
   },
   "visual": {
@@ -70,29 +70,67 @@
                   "Value": "16D"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sponsor Type'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "5daa780c9313e3c41d62",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "trial_facts"
-              }
-            },
-            "Property": "sponsor_group"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

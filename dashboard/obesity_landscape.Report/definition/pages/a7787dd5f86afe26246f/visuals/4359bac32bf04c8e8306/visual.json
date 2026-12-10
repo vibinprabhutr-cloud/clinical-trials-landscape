@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4359bac32bf04c8e8306",
   "position": {
-    "x": 1304.9786428583393,
-    "y": 751.28896631434361,
+    "x": 0,
+    "y": 718.64915572232644,
     "z": 6000,
-    "height": 329.3321496172465,
-    "width": 615.43945459722943,
+    "height": 362.02626641651034,
+    "width": 918.57410881801127,
     "tabOrder": 6000
   },
   "visual": {
@@ -70,6 +70,21 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -77,7 +92,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "''"
+                  "Value": "'\tCountries hosting the most trials'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -184,20 +219,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "d5c860a8cc0e70f6a9c3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "countries"
-              }
-            },
-            "Property": "Country trials"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

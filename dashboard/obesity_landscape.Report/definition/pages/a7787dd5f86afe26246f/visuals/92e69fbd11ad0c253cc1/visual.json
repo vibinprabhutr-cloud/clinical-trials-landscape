@@ -3,10 +3,10 @@
   "name": "92e69fbd11ad0c253cc1",
   "position": {
     "x": 0,
-    "y": 137.90783765222199,
+    "y": 156.69793621013133,
     "z": 3000,
-    "height": 613.38112866212168,
-    "width": 1288.5120353774769,
+    "height": 561.95121951219517,
+    "width": 918.57410881801127,
     "tabOrder": 3000
   },
   "visual": {
@@ -164,6 +164,41 @@
         }
       ]
     },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trial starts per year: industry vs non-industry'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
@@ -239,34 +274,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "fee0a690bc11b3a26c70",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "trial_facts"
-              }
-            },
-            "Property": "sponsor_group"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a2c56039241829fec3ca",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "trial_facts"
-              }
-            },
-            "Property": "Trials"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

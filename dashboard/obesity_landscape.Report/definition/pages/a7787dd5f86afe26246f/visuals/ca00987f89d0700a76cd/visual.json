@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ca00987f89d0700a76cd",
   "position": {
-    "x": 683.36421045578652,
-    "y": 751.28896631434361,
+    "x": 917.87045338890641,
+    "y": 400.31211379552673,
     "z": 5000,
-    "height": 329.3321496172465,
-    "width": 621.61443240255278,
+    "height": 680.02810962754745,
+    "width": 497.45898659946209,
     "tabOrder": 5000
   },
   "visual": {
@@ -70,6 +70,21 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "visualContainerObjects": {
       "title": [
         {
@@ -77,7 +92,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "''"
+                  "Value": "'Most-tested drugs'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -184,20 +219,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "659f77430f521dee5195",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "trial_drugs"
-              }
-            },
-            "Property": "Drug trials"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

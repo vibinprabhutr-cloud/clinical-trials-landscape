@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e4253dbfc0f5fac227f9",
   "position": {
-    "x": 825.388699978224,
-    "y": 55.574800247910346,
+    "x": 1111.2945590994373,
+    "y": 156.69793621013133,
     "z": 1000,
-    "height": 88.508015209635,
-    "width": 154.37444513308429,
+    "height": 106.26641651031896,
+    "width": 169.30581613508443,
     "tabOrder": 1000
   },
   "visual": {
@@ -23,34 +23,76 @@
                       "Entity": "trial_facts"
                     }
                   },
-                  "Property": "Trials"
+                  "Property": "Trials (exact)"
                 }
               },
-              "queryRef": "trial_facts.Trials",
-              "nativeQueryRef": "Trials"
+              "queryRef": "trial_facts.Trials (exact)",
+              "nativeQueryRef": "Trials (exact)"
             }
           ]
         }
       }
     },
-    "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "6c288903c89bd9b99dc2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "trial_facts"
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
               }
             },
-            "Property": "Trials"
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trials'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
           }
-        },
-        "type": "Advanced"
-      }
-    ]
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -13,6 +13,12 @@ table trial_facts
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 3145a7be-96cc-40fd-9e3e-1f784a74d010
 
+	measure 'Trials (exact)' = FORMAT([Trials], "#,0")
+		lineageTag: c15719cc-de7f-4ca1-bce0-a029ace80e1d
+
+	measure 'Active trials (exact)' = FORMAT([Active trials], "#,0")
+		lineageTag: b0d6c4f7-9a7a-4486-ab11-03e975a569b8
+
 	column nct_id
 		dataType: string
 		lineageTag: 5a63b724-b147-413c-becb-7494d416770b

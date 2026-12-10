@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "14c7f66fda5d03ac8834",
   "position": {
-    "x": 0,
-    "y": 751.28896631434361,
+    "x": 1415.3294399883684,
+    "y": 400.31211379552673,
     "z": 4000,
-    "height": 329.3321496172465,
-    "width": 683.36421045578652,
+    "height": 680.02810962754745,
+    "width": 504.15877093076796,
     "tabOrder": 4000
   },
   "visual": {
@@ -93,6 +93,13 @@
                   "Value": "false"
                 }
               }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
             }
           }
         }
@@ -105,7 +112,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "''"
+                  "Value": "'Industry sponsors with the most active trials'"
                 }
               }
             },
@@ -113,6 +120,26 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -278,20 +305,6 @@
         "name": "8979d0c896aceb125018",
         "type": "VisualTopN",
         "howCreated": "User"
-      },
-      {
-        "name": "99621ee1ce6a3e066bab",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "trial_facts"
-              }
-            },
-            "Property": "Active trials"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }
