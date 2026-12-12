@@ -1,4 +1,5 @@
 """Rebuild the clinical_trials database from data/processed/*.csv and record what changed, all or nothing."""
+import os
 from pathlib import Path
 
 import psycopg
@@ -13,7 +14,9 @@ MIN_SHARE_KEPT = 0.95  # far fewer trials than last time almost always means a b
 
 
 def main() -> None:
-    if not load_dotenv(ROOT / ".env"):
+    # On your PC the settings come from .env. On GitHub Actions there is no .env: the workflow sets them instead.
+    load_dotenv(ROOT / ".env")
+    if not os.environ.get("PGHOST"):
         raise SystemExit("No database settings found: copy .env.example to .env and fill in your password.")
 
     # An empty connection string makes psycopg read PGHOST, PGUSER, PGPASSWORD... from the environment.
