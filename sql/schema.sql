@@ -50,3 +50,11 @@ FROM interventions
 WHERE intervention_type = 'DRUG'
     AND intervention_name NOT ILIKE '%placebo%';
 
+CREATE TABLE IF NOT EXISTS trial_changes (
+    id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    detected_at timestamptz NOT NULL DEFAULT now(),
+    nct_id      text NOT NULL,
+    field       text NOT NULL,  -- 'added', 'removed', or the studies column that changed
+    old_value   text,
+    new_value   text
+);
