@@ -11,7 +11,7 @@ ORDER BY start_year;
 
 \echo '2. Industry sponsors with the most active trials'
 SELECT sponsor_name,
-        count(*) AS trials
+        count(*) AS trials,
         count(*) FILTER (WHERE status IN ('RECRUITING', 'NOT_YET_RECRUITING', 'ACTIVE_NOT_RECRUITING', 'ENROLLING_BY_INVITATION' )) AS active
 FROM studies
 WHERE sponsor_class = 'INDUSTRY'
@@ -24,7 +24,7 @@ SELECT lower(i.intervention_name) AS drug,
         count(DISTINCT i.nct_id) AS trials
 FROM interventions AS i 
 JOIN studies AS s ON s.nct_id = i.nct_id
-WHERE i.intervention_type = 'DRUG' AND s.start_date >= '2022-01-01' AND i_intervention NOT ILIKE '%placebo%'
+WHERE i.intervention_type = 'DRUG' AND s.start_date >= '2022-01-01' AND i.intervention_name NOT ILIKE '%placebo%'
 GROUP BY drug
 ORDER BY trials DESC, drug
 LIMIT 10;
