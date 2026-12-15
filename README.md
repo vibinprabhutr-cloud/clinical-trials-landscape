@@ -22,7 +22,7 @@ recording what changed.
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[ClinicalTrials.gov API v2] --> B["ingest.py<br>JSON pages"]
     B --> C["transform.py<br>3 CSV tables"]
     C --> D["load.py<br>one transaction"]
